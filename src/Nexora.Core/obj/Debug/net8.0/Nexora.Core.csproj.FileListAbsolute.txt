@@ -1,0 +1,11 @@
+D:\Dev\nexora\src\Nexora.Core\bin\Debug\net8.0\Nexora.Core.deps.json
+D:\Dev\nexora\src\Nexora.Core\bin\Debug\net8.0\Nexora.Core.dll
+D:\Dev\nexora\src\Nexora.Core\bin\Debug\net8.0\Nexora.Core.pdb
+D:\Dev\nexora\src\Nexora.Core\obj\Debug\net8.0\Nexora.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Dev\nexora\src\Nexora.Core\obj\Debug\net8.0\Nexora.Core.AssemblyInfoInputs.cache
+D:\Dev\nexora\src\Nexora.Core\obj\Debug\net8.0\Nexora.Core.AssemblyInfo.cs
+D:\Dev\nexora\src\Nexora.Core\obj\Debug\net8.0\Nexora.Core.csproj.CoreCompileInputs.cache
+D:\Dev\nexora\src\Nexora.Core\obj\Debug\net8.0\Nexora.Core.dll
+D:\Dev\nexora\src\Nexora.Core\obj\Debug\net8.0\refint\Nexora.Core.dll
+D:\Dev\nexora\src\Nexora.Core\obj\Debug\net8.0\Nexora.Core.pdb
+D:\Dev\nexora\src\Nexora.Core\obj\Debug\net8.0\ref\Nexora.Core.dll

@@ -1,0 +1,37 @@
+<UserControl x:Class="Nexora.Desktop.Views.ActionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32">
+            <TextBlock Text="Действия" Style="{StaticResource Title}"/>
+
+            <Border Style="{StaticResource Glass}" Margin="0,24,0,0">
+                <StackPanel>
+                    <TextBlock Text="Библиотека действий" Style="{StaticResource Heading}"/>
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,10,0,0"
+                               Text="Конструктор действий (создание, порядок операций, задержки, тест) появится на этапе 5. Здесь показываются действия, сохранённые в базе."/>
+                    <TextBlock x:Name="EmptyText" Style="{StaticResource Muted}" Margin="0,14,0,0"
+                               Text="Библиотека пока пуста."/>
+                    <ItemsControl x:Name="ActionList" Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource Body}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Info}" Style="{StaticResource Muted}"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="Удалить" Style="{StaticResource GhostButton}"
+                                            Tag="{Binding Id}" Click="Delete_Click"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

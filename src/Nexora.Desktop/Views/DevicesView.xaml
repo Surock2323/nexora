@@ -1,0 +1,84 @@
+<UserControl x:Class="Nexora.Desktop.Views.DevicesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32">
+            <TextBlock Text="Устройства" Style="{StaticResource Title}"/>
+
+            <Border Style="{StaticResource Glass}" Margin="0,24,0,0">
+                <StackPanel>
+                    <TextBlock Text="Этот компьютер" Style="{StaticResource Heading}"/>
+                    <TextBlock x:Name="PcInfo" Style="{StaticResource Body}" Margin="0,10,0,0"/>
+                    <TextBlock x:Name="LanStatus" Style="{StaticResource Muted}" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="BleStatus" Style="{StaticResource Muted}" Margin="0,2,0,0"/>
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,10,0,0"
+                               Text="Чтобы подключить телефон, откройте NEXORA на телефоне: ПК найдётся автоматически по Wi-Fi или Bluetooth. При первом подключении сверьте код на обоих экранах. Если Windows спросит про брандмауэр — разрешите доступ в частных сетях."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Glass}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="Подключение по QR-коду" Style="{StaticResource Heading}"/>
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,10"
+                               Text="В приложении на телефоне нажмите «Сканировать QR». Код содержит только адрес ПК; сопряжение всё равно подтверждается кодом сверки."/>
+                    <Border Background="White" Padding="10" CornerRadius="12" HorizontalAlignment="Left">
+                        <Image x:Name="QrImage" Width="190" Height="190" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                    </Border>
+                    <TextBlock x:Name="QrText" Style="{StaticResource Muted}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Glass}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="Подключено сейчас" Style="{StaticResource Heading}"/>
+                    <TextBlock x:Name="NoSessions" Style="{StaticResource Muted}" Margin="0,10,0,0"
+                               Text="Нет подключённых устройств."/>
+                    <ItemsControl x:Name="SessionList" Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource Body}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Info}" Style="{StaticResource Muted}"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="Отключить" Style="{StaticResource GhostButton}"
+                                            Tag="{Binding Id}" Click="Disconnect_Click"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Glass}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="Доверенные устройства" Style="{StaticResource Heading}"/>
+                    <TextBlock x:Name="EmptyText" Style="{StaticResource Muted}" Margin="0,10,0,0"
+                               Text="Доверенных устройств пока нет."/>
+                    <ItemsControl x:Name="DeviceList" Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource Body}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Info}" Style="{StaticResource Muted}"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="Отозвать доверие" Style="{StaticResource GhostButton}"
+                                            Tag="{Binding Id}" IsEnabled="{Binding CanRevoke}" Click="Revoke_Click"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

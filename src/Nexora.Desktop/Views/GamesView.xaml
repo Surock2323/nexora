@@ -1,0 +1,41 @@
+<UserControl x:Class="Nexora.Desktop.Views.GamesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32">
+            <TextBlock Text="Игры" Style="{StaticResource Title}"/>
+            <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,0"
+                       Text="NEXORA находит установленные игры Steam и Epic Games и может создать для любой кнопку быстрого запуска."/>
+
+            <Border Style="{StaticResource Glass}" Margin="0,20,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Найти игры" Style="{StaticResource AccentButton}" Click="Scan_Click"/>
+                        <TextBlock x:Name="StatusText" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                    </StackPanel>
+                    <ItemsControl x:Name="GameList" Margin="0,12,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource Body}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Launcher}" Style="{StaticResource Muted}"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="Запустить" Style="{StaticResource GhostButton}"
+                                            Tag="{Binding}" Click="Run_Click" Margin="0,0,8,0"/>
+                                    <Button Grid.Column="2" Content="Создать кнопку" Style="{StaticResource GhostButton}"
+                                            Tag="{Binding}" Click="Create_Click"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

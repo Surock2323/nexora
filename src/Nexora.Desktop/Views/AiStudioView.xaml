@@ -1,0 +1,96 @@
+<UserControl x:Class="Nexora.Desktop.Views.AiStudioView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32">
+            <TextBlock Text="AI Studio" Style="{StaticResource Title}"/>
+
+            <Border Style="{StaticResource Glass}" Margin="0,24,0,0">
+                <StackPanel>
+                    <TextBlock Text="Ключ DeepSeek API" Style="{StaticResource Heading}"/>
+                    <TextBlock x:Name="KeyStatus" Style="{StaticResource Muted}" Margin="0,6,0,8"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <PasswordBox x:Name="KeyBox" Style="{StaticResource InputPassword}"/>
+                        <Button Grid.Column="1" Content="Сохранить ключ" Style="{StaticResource GhostButton}"
+                                Margin="10,0,0,0" Click="SaveKey_Click"/>
+                        <Button Grid.Column="2" Content="Удалить" Style="{StaticResource GhostButton}"
+                                Margin="8,0,0,0" Click="DeleteKey_Click"/>
+                    </Grid>
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,8,0,0"
+                               Text="Ключ хранится зашифрованным (Windows DPAPI) и отправляется только на api.deepseek.com."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Glass}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="Что должна делать кнопка?" Style="{StaticResource Heading}"/>
+                    <TextBox x:Name="PromptBox" Style="{StaticResource Input}" Margin="0,10,0,0" MinHeight="80"
+                             AcceptsReturn="True" TextWrapping="Wrap"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button x:Name="CreateButton" Content="Создать действие" Style="{StaticResource AccentButton}"
+                                Click="Create_Click"/>
+                        <Button x:Name="MicButton" Content="🎤 Голос" Style="{StaticResource GhostButton}"
+                                Margin="10,0,0,0" Click="Mic_Click"/>
+                        <TextBlock x:Name="StatusText" Style="{StaticResource Muted}" VerticalAlignment="Center"
+                                   Margin="14,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,10,0,0"
+                               Text="Пример: «Открой Steam, запусти CS2 и включи YouTube Music». AI ничего не запускает: он создаёт черновик, который вы проверяете."/>
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="PreviewCard" Style="{StaticResource Glass}" Margin="0,16,0,0" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Предварительный результат" Style="{StaticResource Heading}"/>
+                    <TextBlock x:Name="PreviewName" Style="{StaticResource Body}" FontWeight="SemiBold" Margin="0,10,0,0"/>
+                    <TextBlock x:Name="PreviewDesc" Style="{StaticResource Muted}"/>
+                    <ItemsControl x:Name="PreviewSteps" Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" Style="{StaticResource Body}" Margin="0,3"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock x:Name="PreviewIssues" TextWrapping="Wrap" FontSize="13" Margin="0,10,0,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button x:Name="EditButton" Content="Открыть в конструкторе" Style="{StaticResource AccentButton}"
+                                Click="OpenEditor_Click"/>
+                        <Button x:Name="SaveButton" Content="Сохранить в библиотеку" Style="{StaticResource GhostButton}"
+                                Margin="10,0,0,0" Click="SaveDirect_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Glass}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="История запросов" Style="{StaticResource Heading}"/>
+                    <TextBlock x:Name="EmptyHistory" Style="{StaticResource Muted}" Margin="0,10,0,0"
+                               Text="Запросов пока не было."/>
+                    <ItemsControl x:Name="HistoryList" Margin="0,8,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Prompt}" Style="{StaticResource Body}"/>
+                                        <TextBlock Text="{Binding Info}" Style="{StaticResource Muted}"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="Повторить" Style="{StaticResource GhostButton}"
+                                            Tag="{Binding Prompt}" Click="Reuse_Click" VerticalAlignment="Center"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

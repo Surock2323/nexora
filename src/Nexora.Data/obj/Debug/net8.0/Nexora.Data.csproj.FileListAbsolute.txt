@@ -1,0 +1,15 @@
+D:\Dev\nexora\src\Nexora.Data\bin\Debug\net8.0\Nexora.Data.deps.json
+D:\Dev\nexora\src\Nexora.Data\bin\Debug\net8.0\Nexora.Data.dll
+D:\Dev\nexora\src\Nexora.Data\bin\Debug\net8.0\Nexora.Data.pdb
+D:\Dev\nexora\src\Nexora.Data\bin\Debug\net8.0\Nexora.Core.dll
+D:\Dev\nexora\src\Nexora.Data\bin\Debug\net8.0\Nexora.Core.pdb
+D:\Dev\nexora\src\Nexora.Data\obj\Debug\net8.0\Nexora.Data.csproj.AssemblyReference.cache
+D:\Dev\nexora\src\Nexora.Data\obj\Debug\net8.0\Nexora.Data.GeneratedMSBuildEditorConfig.editorconfig
+D:\Dev\nexora\src\Nexora.Data\obj\Debug\net8.0\Nexora.Data.AssemblyInfoInputs.cache
+D:\Dev\nexora\src\Nexora.Data\obj\Debug\net8.0\Nexora.Data.AssemblyInfo.cs
+D:\Dev\nexora\src\Nexora.Data\obj\Debug\net8.0\Nexora.Data.csproj.CoreCompileInputs.cache
+D:\Dev\nexora\src\Nexora.Data\obj\Debug\net8.0\Nexora.D.13072174.Up2Date
+D:\Dev\nexora\src\Nexora.Data\obj\Debug\net8.0\Nexora.Data.dll
+D:\Dev\nexora\src\Nexora.Data\obj\Debug\net8.0\refint\Nexora.Data.dll
+D:\Dev\nexora\src\Nexora.Data\obj\Debug\net8.0\Nexora.Data.pdb
+D:\Dev\nexora\src\Nexora.Data\obj\Debug\net8.0\ref\Nexora.Data.dll

@@ -1,0 +1,120 @@
+<UserControl x:Class="Nexora.Desktop.Views.PanelsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="290"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.ColumnSpan="2" Text="Панели управления" Style="{StaticResource Title}" Margin="0,0,0,20"/>
+
+        <Border Grid.Row="1" Style="{StaticResource Glass}" Padding="16" Margin="0,0,16,0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Панели" Style="{StaticResource Heading}"/>
+                <WrapPanel DockPanel.Dock="Top" Margin="0,8,0,6">
+                    <Button Content="Новая" Style="{StaticResource GhostButton}" Margin="0,0,6,6" Click="NewPanel_Click"/>
+                    <Button Content="Копия" Style="{StaticResource GhostButton}" Margin="0,0,6,6" Click="CopyPanel_Click"/>
+                    <Button Content="Удалить" Style="{StaticResource GhostButton}" Margin="0,0,6,6" Click="DeletePanel_Click"/>
+                </WrapPanel>
+                <ListBox DockPanel.Dock="Top" x:Name="PanelList" Style="{StaticResource FlatList}" MaxHeight="150"
+                         SelectionChanged="PanelList_SelectionChanged" DisplayMemberPath="Name"/>
+
+                <TextBlock DockPanel.Dock="Top" Text="Действия" Style="{StaticResource Heading}" Margin="0,16,0,0"/>
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource Muted}" Margin="0,4,0,6"
+                           Text="Перетащите действие в ячейку сетки"/>
+                <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                    <Button Content="Создать…" Style="{StaticResource GhostButton}" Margin="0,0,6,6" Click="NewAction_Click"/>
+                    <Button Content="Изменить" Style="{StaticResource GhostButton}" Margin="0,0,6,6" Click="EditAction_Click"/>
+                </WrapPanel>
+                <ListBox x:Name="ActionList" Style="{StaticResource FlatList}" DisplayMemberPath="Text"
+                         MouseDoubleClick="ActionList_DoubleClick"
+                         PreviewMouseLeftButtonDown="ActionList_PreviewMouseLeftButtonDown"
+                         PreviewMouseMove="ActionList_PreviewMouseMove"/>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Glass}">
+            <Grid>
+                <TextBlock x:Name="EmptyHint" Style="{StaticResource Muted}" HorizontalAlignment="Center"
+                           VerticalAlignment="Center" Text="Создайте панель кнопкой «Новая»."/>
+                <DockPanel x:Name="Editor" Visibility="Collapsed">
+                    <Grid DockPanel.Dock="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="NameBox" Style="{StaticResource Input}" TextChanged="NameBox_TextChanged"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
+                            <RadioButton x:Name="Layout22" GroupName="Layout" Content="2×2" Tag="Grid2x2" Margin="0,0,14,0"
+                                         Foreground="{DynamicResource TextBrush}" Checked="Layout_Checked"/>
+                            <RadioButton x:Name="Layout32" GroupName="Layout" Content="3×2" Tag="Grid3x2" Margin="0,0,14,0"
+                                         Foreground="{DynamicResource TextBrush}" Checked="Layout_Checked"/>
+                            <RadioButton x:Name="Layout42" GroupName="Layout" Content="4×2" Tag="Grid4x2"
+                                         Foreground="{DynamicResource TextBrush}" Checked="Layout_Checked"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,12,0,0">
+                        <TextBlock Text="Страница:" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ListBox x:Name="PageTabs" Style="{StaticResource FlatList}" SelectionChanged="PageTabs_SelectionChanged">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                        </ListBox>
+                        <Button Content="+ страница" Style="{StaticResource GhostButton}" Margin="8,0,6,0" Click="AddPage_Click"/>
+                        <Button Content="− страница" Style="{StaticResource GhostButton}" Click="RemovePage_Click"/>
+                    </StackPanel>
+
+                    <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Content="Экспорт…" Style="{StaticResource GhostButton}" Margin="0,0,8,0" Click="Export_Click"/>
+                            <Button Content="Импорт…" Style="{StaticResource GhostButton}" Margin="0,0,8,0" Click="Import_Click"/>
+                            <Button Content="Сохранить и отправить на телефон" Style="{StaticResource AccentButton}" Click="Save_Click"/>
+                        </StackPanel>
+                        <TextBlock x:Name="StatusText" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+                    </DockPanel>
+
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                        <TextBlock Style="{StaticResource Muted}"
+                                   Text="Автопереключение: показывать эту панель на телефоне, когда на ПК активно приложение (имя процесса, например steam, chrome)"/>
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="RuleBox" Style="{StaticResource Input}"/>
+                            <Button Grid.Column="1" Content="Добавить правило" Style="{StaticResource GhostButton}"
+                                    Margin="8,0,0,0" Click="AddRule_Click"/>
+                        </Grid>
+                        <ItemsControl x:Name="RuleList" Margin="0,4,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,2">
+                                        <Button DockPanel.Dock="Right" Content="✕" Style="{StaticResource GhostButton}"
+                                                Tag="{Binding Process}" Click="RemoveRule_Click" Padding="10,2"/>
+                                        <TextBlock Text="{Binding Process}" Style="{StaticResource Body}" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,12,0,4"
+                                   Text="Готовые режимы (создаются новые действия и панель):"/>
+                        <WrapPanel>
+                            <Button Content="Презентация" Tag="Presentation" Style="{StaticResource GhostButton}" Margin="0,0,6,0" Click="Template_Click"/>
+                            <Button Content="Игры" Tag="Games" Style="{StaticResource GhostButton}" Margin="0,0,6,0" Click="Template_Click"/>
+                            <Button Content="Работа" Tag="Work" Style="{StaticResource GhostButton}" Margin="0,0,6,0" Click="Template_Click"/>
+                            <Button Content="Мультимедиа" Tag="Media" Style="{StaticResource GhostButton}" Click="Template_Click"/>
+                        </WrapPanel>
+                    </StackPanel>
+
+                    <UniformGrid x:Name="GridHost" Margin="0,12,0,0"/>
+                </DockPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

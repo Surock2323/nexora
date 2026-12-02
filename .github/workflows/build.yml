@@ -1,0 +1,82 @@
+name: build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build src/Nexora.Tests/Nexora.Tests.csproj -c Release
+      - run: dotnet test src/Nexora.Tests/Nexora.Tests.csproj -c Release --no-build
+      - run: dotnet publish src/Nexora.Desktop/Nexora.Desktop.csproj -c Release -r win-x64 --self-contained true -o publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexora-windows
+          path: publish
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Create platform folders
+        working-directory: mobile
+        run: |
+          flutter create --org com.nexora --project-name nexora_mobile --platforms=android,ios nexora_mobile_tmp
+          cp -r nexora_mobile_tmp/android nexora_mobile/android
+          cp -r nexora_mobile_tmp/ios nexora_mobile/ios
+          cp nexora_mobile_tmp/.metadata nexora_mobile/.metadata
+          rm -rf nexora_mobile_tmp
+      - name: Patch project
+        working-directory: mobile/nexora_mobile
+        run: |
+          flutter pub get
+          dart run ../prepare_mobile.dart
+      - run: flutter test
+        working-directory: mobile/nexora_mobile
+      - run: flutter build apk --release
+        working-directory: mobile/nexora_mobile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexora-android-apk
+          path: mobile/nexora_mobile/build/app/outputs/flutter-apk/app-release.apk
+
+  # iOS собирается на macOS-сервере GitHub (без подписи). Для установки на iPhone нужен аккаунт Apple Developer.
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Create platform folders
+        working-directory: mobile
+        run: |
+          flutter create --org com.nexora --project-name nexora_mobile --platforms=android,ios nexora_mobile_tmp
+          cp -r nexora_mobile_tmp/android nexora_mobile/android
+          cp -r nexora_mobile_tmp/ios nexora_mobile/ios
+          cp nexora_mobile_tmp/.metadata nexora_mobile/.metadata
+          rm -rf nexora_mobile_tmp
+      - name: Patch project
+        working-directory: mobile/nexora_mobile
+        run: |
+          flutter pub get
+          dart run ../prepare_mobile.dart
+      - run: flutter build ios --release --no-codesign
+        working-directory: mobile/nexora_mobile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexora-ios-unsigned
+          path: mobile/nexora_mobile/build/ios/iphoneos/Runner.app

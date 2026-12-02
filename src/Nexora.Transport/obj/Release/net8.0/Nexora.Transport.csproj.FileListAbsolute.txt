@@ -1,0 +1,17 @@
+D:\Dev\nexora\src\Nexora.Transport\bin\Release\net8.0\Nexora.Transport.deps.json
+D:\Dev\nexora\src\Nexora.Transport\bin\Release\net8.0\Nexora.Transport.dll
+D:\Dev\nexora\src\Nexora.Transport\bin\Release\net8.0\Nexora.Transport.pdb
+D:\Dev\nexora\src\Nexora.Transport\bin\Release\net8.0\Nexora.Core.dll
+D:\Dev\nexora\src\Nexora.Transport\bin\Release\net8.0\Nexora.Security.dll
+D:\Dev\nexora\src\Nexora.Transport\bin\Release\net8.0\Nexora.Core.pdb
+D:\Dev\nexora\src\Nexora.Transport\bin\Release\net8.0\Nexora.Security.pdb
+D:\Dev\nexora\src\Nexora.Transport\obj\Release\net8.0\Nexora.Transport.csproj.AssemblyReference.cache
+D:\Dev\nexora\src\Nexora.Transport\obj\Release\net8.0\Nexora.Transport.GeneratedMSBuildEditorConfig.editorconfig
+D:\Dev\nexora\src\Nexora.Transport\obj\Release\net8.0\Nexora.Transport.AssemblyInfoInputs.cache
+D:\Dev\nexora\src\Nexora.Transport\obj\Release\net8.0\Nexora.Transport.AssemblyInfo.cs
+D:\Dev\nexora\src\Nexora.Transport\obj\Release\net8.0\Nexora.Transport.csproj.CoreCompileInputs.cache
+D:\Dev\nexora\src\Nexora.Transport\obj\Release\net8.0\Nexora.T.7976A5AF.Up2Date
+D:\Dev\nexora\src\Nexora.Transport\obj\Release\net8.0\Nexora.Transport.dll
+D:\Dev\nexora\src\Nexora.Transport\obj\Release\net8.0\refint\Nexora.Transport.dll
+D:\Dev\nexora\src\Nexora.Transport\obj\Release\net8.0\Nexora.Transport.pdb
+D:\Dev\nexora\src\Nexora.Transport\obj\Release\net8.0\ref\Nexora.Transport.dll

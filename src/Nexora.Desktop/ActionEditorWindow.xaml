@@ -1,0 +1,145 @@
+<Window x:Class="Nexora.Desktop.ActionEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Конструктор действий" Width="1200" Height="780" MinWidth="1040" MinHeight="640"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource BgBrush}"
+        FontFamily="Segoe UI Variable Display, Segoe UI">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="270"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="350"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Библиотека операций -->
+            <Border Grid.Column="0" Style="{StaticResource Glass}" Padding="16" Margin="0,0,14,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Операции" Style="{StaticResource Heading}"/>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Muted}" Margin="0,4,0,8"
+                               Text="Двойной щелчок добавляет шаг"/>
+                    <Button DockPanel.Dock="Bottom" Content="Добавить в действие" Style="{StaticResource GhostButton}"
+                            Margin="0,10,0,0" Click="AddSelected_Click"/>
+                    <ListBox x:Name="Library" Style="{StaticResource FlatList}" MouseDoubleClick="Library_DoubleClick">
+                        <ListBox.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}" Foreground="{DynamicResource MutedBrush}"
+                                                   FontSize="12" FontWeight="SemiBold" Margin="4,12,0,4"/>
+                                    </DataTemplate>
+                                </GroupStyle.HeaderTemplate>
+                            </GroupStyle>
+                        </ListBox.GroupStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Label}" Foreground="{DynamicResource TextBrush}" FontSize="13"/>
+                                    <TextBlock Text="{Binding Badge}" Margin="6,0,0,0" Foreground="#FFB347"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <!-- Действие и шаги -->
+            <Border Grid.Column="1" Style="{StaticResource Glass}" Padding="18" Margin="0,0,14,0">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock Text="Название" Style="{StaticResource Muted}"/>
+                        <TextBox x:Name="NameBox" Style="{StaticResource Input}" Margin="0,4,0,10" TextChanged="Field_Changed"/>
+                        <TextBlock Text="Описание" Style="{StaticResource Muted}"/>
+                        <TextBox x:Name="DescBox" Style="{StaticResource Input}" Margin="0,4,0,10" TextChanged="Field_Changed"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="170"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Иконка" Style="{StaticResource Muted}"/>
+                                <ListBox x:Name="IconList" Style="{StaticResource FlatList}" SelectedValuePath="Key"
+                                         Margin="0,4,0,0" SelectionChanged="Field_SelectionChanged">
+                                    <ListBox.ItemsPanel>
+                                        <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                                    </ListBox.ItemsPanel>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Value}" FontSize="20"/>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                <TextBlock Text="Цвет (#RRGGBB)" Style="{StaticResource Muted}"/>
+                                <Grid Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="ColorBox" Style="{StaticResource Input}" TextChanged="Field_Changed"/>
+                                    <Border x:Name="ColorPreview" Grid.Column="1" Width="34" Height="34" CornerRadius="8"
+                                            Margin="8,0,0,0"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="Шаги (перетаскивайте для изменения порядка)" Style="{StaticResource Muted}"
+                                   Margin="0,14,0,4"/>
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="↑ Выше" Style="{StaticResource GhostButton}" Margin="0,0,8,0" Click="MoveUp_Click"/>
+                        <Button Content="↓ Ниже" Style="{StaticResource GhostButton}" Margin="0,0,8,0" Click="MoveDown_Click"/>
+                        <Button Content="Удалить шаг" Style="{StaticResource GhostButton}" Click="RemoveStep_Click"/>
+                    </StackPanel>
+
+                    <ListBox x:Name="StepsList" Style="{StaticResource FlatList}" AllowDrop="True"
+                             SelectionChanged="Steps_SelectionChanged"
+                             PreviewMouseLeftButtonDown="Steps_PreviewMouseLeftButtonDown"
+                             PreviewMouseMove="Steps_PreviewMouseMove" Drop="Steps_Drop">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Title}" Foreground="{DynamicResource TextBrush}"
+                                                   FontSize="14" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Badge}" Margin="6,0,0,0" Foreground="#FFB347"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Summary}" Style="{StaticResource Muted}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <!-- Параметры шага -->
+            <Border Grid.Column="2" Style="{StaticResource Glass}" Padding="18">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Параметры шага" Style="{StaticResource Heading}"/>
+                    <ScrollViewer DockPanel.Dock="Bottom" MaxHeight="190" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                        <TextBlock x:Name="ValidationText" TextWrapping="Wrap" FontSize="12"/>
+                    </ScrollViewer>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                        <StackPanel x:Name="ParamsPanel"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <DockPanel Grid.Row="1" Margin="0,16,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="Тест" Style="{StaticResource GhostButton}" Margin="0,0,10,0" Click="Test_Click"/>
+                <Button Content="Отмена" Style="{StaticResource GhostButton}" Margin="0,0,10,0" Click="Cancel_Click"/>
+                <Button Content="Сохранить в библиотеку" Style="{StaticResource AccentButton}" Click="Save_Click"/>
+            </StackPanel>
+            <TextBlock x:Name="StatusText" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+        </DockPanel>
+    </Grid>
+</Window>

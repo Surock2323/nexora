@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <ApplicationIcon>Assets\nexora.ico</ApplicationIcon>
+    <AssemblyName>Nexora</AssemblyName>
+    <RootNamespace>Nexora.Desktop</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Speech" Version="8.0.0" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nexora.Transport\Nexora.Transport.csproj" />
+    <ProjectReference Include="..\Nexora.AI\Nexora.AI.csproj" />
+    <ProjectReference Include="..\Nexora.Windows\Nexora.Windows.csproj" />
+    <ProjectReference Include="..\Nexora.Core\Nexora.Core.csproj" />
+    <ProjectReference Include="..\Nexora.Security\Nexora.Security.csproj" />
+    <ProjectReference Include="..\Nexora.Data\Nexora.Data.csproj" />
+  </ItemGroup>
+</Project>

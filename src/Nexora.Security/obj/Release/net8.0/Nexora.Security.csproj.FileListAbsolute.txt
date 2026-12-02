@@ -1,0 +1,12 @@
+D:\Dev\nexora\src\Nexora.Security\bin\Release\net8.0\Nexora.Security.deps.json
+D:\Dev\nexora\src\Nexora.Security\bin\Release\net8.0\Nexora.Security.dll
+D:\Dev\nexora\src\Nexora.Security\bin\Release\net8.0\Nexora.Security.pdb
+D:\Dev\nexora\src\Nexora.Security\obj\Release\net8.0\Nexora.Security.csproj.AssemblyReference.cache
+D:\Dev\nexora\src\Nexora.Security\obj\Release\net8.0\Nexora.Security.GeneratedMSBuildEditorConfig.editorconfig
+D:\Dev\nexora\src\Nexora.Security\obj\Release\net8.0\Nexora.Security.AssemblyInfoInputs.cache
+D:\Dev\nexora\src\Nexora.Security\obj\Release\net8.0\Nexora.Security.AssemblyInfo.cs
+D:\Dev\nexora\src\Nexora.Security\obj\Release\net8.0\Nexora.Security.csproj.CoreCompileInputs.cache
+D:\Dev\nexora\src\Nexora.Security\obj\Release\net8.0\Nexora.Security.dll
+D:\Dev\nexora\src\Nexora.Security\obj\Release\net8.0\refint\Nexora.Security.dll
+D:\Dev\nexora\src\Nexora.Security\obj\Release\net8.0\Nexora.Security.pdb
+D:\Dev\nexora\src\Nexora.Security\obj\Release\net8.0\ref\Nexora.Security.dll
